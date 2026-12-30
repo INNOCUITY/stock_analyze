@@ -8,6 +8,8 @@ import event_stream as es, pipeline_queue as pq, price_sources as px, research, 
 from sources import now, stamp, dump, market, BENCHMARKS, CN
 
 D = dt.timedelta
+# Short-term (1/3/5d) plus core medium-term swing horizons (10/20d = 2-4 weeks).
+HORIZONS = (1, 3, 5, 10, 20)
 
 
 def hours(m, day):
@@ -286,7 +288,7 @@ def freeze(db, sid, ready, topic, picks, direction="unknown"):
             # A known direction outranks an earlier unknown one for the same symbol and day.
             if old and (old.get("direction") in ("up", "down") or direction == "unknown"):
                 continue
-            for h in [1, 3, 5]:
+            for h in HORIZONS:
                 ident = research.key([episode, s, h])
                 r = dict(
                     id=ident,

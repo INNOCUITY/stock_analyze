@@ -11,6 +11,12 @@ import contracts, sectors, company_study
 
 # A-share quarterly reports age out in ~7 months; HK/US annual statements legitimately lag a year.
 STALE_DAYS = {"CN": 210, "HK": 450, "US": 450}
+NEGATIVE_ALERT = re.compile(
+    r"立案调查|被立案|涉嫌信息披露违法|监管函|警示函|行政处罚|终止上市|退市风险警示|"
+    r"实施其他风险警示|违规担保|资金占用|账户冻结|股份被冻结|股东.*减持|减持计划|"
+    r"减持不超|业绩预亏|由盈转亏|大幅下修",
+    re.I,
+)
 
 
 def cached(db, kind, age, read):
@@ -247,6 +253,40 @@ def direction(route, topic):
     return (route.get("directions") or {}).get(topic, route.get("impact", "unknown"))
 
 
+def entry_phase(q, live, flags, dir_code, board_score=None):
+    """Classify signal timing to separate early catalysts from crowded 'sell-the-news' traps."""
+    hard = {"立案/监管/减持等硬性负面警示", "亏损", "缺有效财报", "经营现金流为负"}
+    if dir_code == "down" or hard.intersection(flags or ()):
+        return dict(code="avoid", label="风险规避", reason="利空方向或存在基本面/监管硬伤，规避追涨")
+    q = q or {}
+    res5 = q.get("residual5_pct")
+    if res5 is None:
+        res5 = q.get("ex5")
+    ex5 = q.get("ex5")
+    rsi = q.get("rsi14")
+    intra = (live or {}).get("excess")
+    if (
+        (board_score is not None and board_score >= 70)
+        or (res5 is not None and res5 >= 8.0)
+        or (ex5 is not None and ex5 >= 8.0)
+        or (rsi is not None and rsi >= 78)
+        or (intra is not None and intra >= 4.0)
+    ):
+        return dict(code="crowded", label="拥挤禁追", reason="短期超额或板块热度已处高位拥挤区，防利好兑现见光死")
+    if dir_code == "up" and q and not q.get("uncertain"):
+        high_val = "至少一项估值居近一年正值样本前20%" in (flags or ())
+        if (
+            (res5 is None or -4.0 <= res5 < 3.5)
+            and (ex5 is None or ex5 < 4.0)
+            and (board_score is None or board_score < 50)
+            and not high_val
+        ):
+            return dict(code="early", label="首发起爆", reason="近5日未明显抢跑且估值未过热，属早期催化观察窗口")
+        if res5 is None or res5 >= -4.0:
+            return dict(code="follow", label="扩散跟随", reason="趋势已启动或估值偏高，仅宜分批跟踪忌盲目追高")
+    return dict(code="watch", label="观察等待", reason="多空方向待确认或前期走势偏弱，等待放量与反证核验")
+
+
 def assess(s, target, info, orders, e, topic, route, cut, live=None):
     details = info["financials"]
     f = research.finance([details], cut).get(s, {}) if "error" not in details else {}
@@ -317,13 +357,20 @@ def assess(s, target, info, orders, e, topic, route, cut, live=None):
         flags.append("五日相对涨幅已达5个百分点")
     if live and live["excess"] >= 2:
         flags.append("盘中已明显跑赢基准")
+    text_blob = e.get("title", "") + " " + e.get("summary", "")
+    if (named or (target.get("name") and target["name"] in text_blob)) and NEGATIVE_ALERT.search(text_blob):
+        flags.append("立案/监管/减持等硬性负面警示")
+    dir_code = direction(route, topic)
+    phase = entry_phase(q, live, flags, dir_code)
     test = sectors.extend(desk.load(ROOT / "themes.json"))[topic][3]
     if not named:
         short = "只观察行业联动，先确认公司业务关联"
     elif flags:
         short = "暂缓判断，先排除风险项"
-    elif direction(route, topic) != "up":
+    elif dir_code != "up":
         short = "缺一致正向判断，跟踪反证"
+    elif phase["code"] == "crowded":
+        short = "短期涨幅或热度已拥挤，严控追高防兑现"
     else:
         short = "优先核验增量催化，观察下一可交易开盘相对基准的强弱"
     check = company_study.examine(
@@ -350,6 +397,7 @@ def assess(s, target, info, orders, e, topic, route, cut, live=None):
         price=q,
         price_note=price_note,
         intraday=live,
+        phase=phase,
         risks=flags,
         short=short,
         long=test,

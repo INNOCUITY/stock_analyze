@@ -457,9 +457,13 @@ def main():
     if sys.argv[1:2]==["stream"]:
         import radar_stream
         return radar_stream.main(sys.argv[2:])
+    if sys.argv[1:2]==["dashboard"]:
+        import dashboard
+        return dashboard.main(sys.argv[2:])
     top = argparse.ArgumentParser()
     sub = top.add_subparsers(dest="mode", required=True)
     sub.add_parser("stream",help="持续事件监测、公司研究和前瞻评测，详见 stream --help")
+    sub.add_parser("dashboard",help="启动本机实时交互投研 Dashboard (127.0.0.1:8787)")
     for name in ["demo", "run"]:
         p = sub.add_parser(name)
         p.add_argument("--config", default=str(ROOT / "config.json"))
