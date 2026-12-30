@@ -1,0 +1,11 @@
+{
+  "kind":"live",
+  "events":[{"title":"请替换为已核验的消息标题","source":"自有研究","link":"https://example.org/news",
+     "published":"REPLACE_WITH_PUBLICATION_TIME_AND_ZONE","group":"replace-with-parent-event-id",
+     "allow_store":false,"allow_eval":false,"allow_remote":false}],
+  "boards":[{"market":"CN","name":"REPLACE","observed":"REPLACE_WITH_SNAPSHOT_TIME_AND_ZONE","pct":0.0,
+    "up":0,"down":0,"ex5":null,"members":{},"src":"自有行情","link":"https://example.org/market",
+    "allow_store":false,"allow_eval":false}],
+  "finance":[{"code":"REPLACE","date":"YYYY-MM-DD","period":"报告期","currency":"元","revenue":null,
+    "link":"https://example.org/report","allow_store":false,"allow_eval":false}]
+}

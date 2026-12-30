@@ -1,0 +1,12 @@
+{
+  "asof": "2026-12-29T12:30:00+08:00",
+  "nav_cny": 100000,
+  "max_stock_pct": 15,
+  "max_theme_pct": 25,
+  "fx_to_cny": {"HKD": 0.9, "USD": 7.2},
+  "positions": [
+    {"symbol":"002212","shares":2000,"price":10},
+    {"symbol":"00700.HK","shares":20,"price":350},
+    {"symbol":"MSFT","shares":5,"price":400}
+  ]
+}

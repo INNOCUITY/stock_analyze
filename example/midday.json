@@ -1,0 +1,124 @@
+{
+  "kind": "replay",
+  "at": "2026-12-29T12:40:00+08:00",
+  "note": "人工汇总公开资料后离线回放。12:40 为资料截止，非实际推送时刻。盘面口径为沪深及香港午间、美股前收。未接入实时报价，未调用外部模型。",
+  "events": [
+    {
+      "title": "银企直联风险引发银行排查，部分客户是否增加网安支出仍需合同验证",
+      "source": "财联社 · 研究摘要",
+      "link": "https://www.cls.cn/detail/2574864",
+      "published": "2026-12-28T12:58:00+08:00",
+      "seen": "2026-12-29T12:40:00+08:00",
+      "group": "cn-bank-security"
+    },
+    {
+      "title": "美股收低，费城半导体指数涨0.84%，阿斯麦与部分芯片股表现分化",
+      "source": "澎湃新闻 · 研究摘要",
+      "link": "https://www.thepaper.cn/newsDetail_forward_34805443",
+      "published": "2026-12-29T08:27:00+08:00",
+      "seen": "2026-12-29T12:40:00+08:00",
+      "group": "us-chips-close"
+    }
+  ],
+  "boards": [
+    {
+      "name": "网络安全",
+      "market": "CN",
+      "streak": 4,
+      "annotation": "天融信午间晋级四连板，当日尚未收盘。早盘奇安信等亦触及涨停。缺少同期完整盘口，未模拟排队成交。",
+      "src": "财联社午报",
+      "link": "https://api3.cls.cn/share/article/2575386?app=&os=CailianpressWeb&sv=836",
+      "observed": "2026-12-29T12:22:00+08:00"
+    },
+    {
+      "name": "半导体",
+      "market": "HK",
+      "reported_move": true,
+      "annotation": "香港午间芯片股走强，中芯国际涨逾2%。恒生科技指数涨1.57%，该数值仅供市场对照。",
+      "src": "香港商报",
+      "link": "https://www.hkcd.com/hkcdweb/content/2026/12/29/content_8792953.html",
+      "observed": "2026-12-29T12:35:20+08:00"
+    },
+    {
+      "name": "光通信",
+      "market": "HK",
+      "reported_move": true,
+      "annotation": "香港午间光通信板块表现靠前。未取得同一时点的板块成交额与成分广度。",
+      "src": "财联社港股午评",
+      "link": "https://www.cls.cn/detail/2575376",
+      "observed": "2026-12-29T12:00:24+08:00"
+    }
+  ],
+  "finance": [
+    {
+      "code": "002212",
+      "date": "2026-10-29",
+      "period": "2026 前三季度",
+      "currency": "元",
+      "revenue": 8.5039449226,
+      "yoy": -29.28,
+      "profit": -4.8507798842,
+      "ocf": -6.0726581492,
+      "link": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225634784.PDF"
+    },
+    {
+      "code": "688561",
+      "date": "2026-10-31",
+      "period": "2026 前三季度",
+      "currency": "元",
+      "revenue": 22.66,
+      "yoy": -20.17,
+      "profit": -11.69,
+      "ocf": -9.16,
+      "link": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225646748.PDF"
+    },
+    {
+      "code": "688225",
+      "date": "2026-10-29",
+      "period": "2026 前三季度",
+      "currency": "元",
+      "revenue": 42.55,
+      "yoy": -12.99,
+      "profit": -2.11,
+      "ocf": -15.06,
+      "link": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225637763.PDF"
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "人工核对摘要": 2,
+    "盘面记录": 3
+  },
+  "case_notes": [
+    [
+      "p",
+      "先看网安",
+      "午间情绪已强，天融信前三季度营收同比下降 29.28%。把已发生的涨幅与未来订单分开跟踪。芯片和光通信提供两组对照。"
+    ],
+    [
+      "p",
+      "角色区分",
+      "A 股网安厂商与 PANW、CRWD 是服务商观察样本。OSL、COIN 是平台风险对照，不代表发生了损失或已采购服务。"
+    ],
+    [
+      "p",
+      "交叉上市",
+      "[中际旭创的 A 股与 H 股](https://disc.static.szse.cn/disc/disk03/finalpage/2026-07-30/a8b99a9d-e88f-412c-9814-609aae36513e.PDF)分别计价，按同一发行人合并风险。区分光模块、服务器与机房运营商。"
+    ],
+    [
+      "section",
+      "为什么把时间线再前移",
+      ""
+    ],
+    [
+      "p",
+      "12 月 21 日",
+      "[财联社当日复盘](https://m.cls.cn/detail/2567812)称早上 07:57 已提及天融信，原始送达记录待核。[当日盘中报道](https://www.stcn.com/article/detail/4389035.html)也记录了异动。"
+    ],
+    [
+      "p",
+      "12 月 23 日",
+      "[科创板日报已列出具体公司](https://api3.cls.cn/share/article/2569830?app=&os=CailianpressWeb&sv=835)。要检验独立发现能力，应在首批点名之前冻结证据，并保留当时未上涨的对照。"
+    ]
+  ]
+}
